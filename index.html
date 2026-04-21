@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smita Darshale | Cloud Software Engineer</title>
+<meta name="description" content="Cloud Software Engineer with 8+ years building scalable cloud-native systems, microservices, and APIs on Kubernetes & OCI. Based in Olathe, Kansas.">
+<meta property="og:title" content="Smita Darshale | Cloud Software Engineer">
+<meta property="og:description" content="8+ years at Oracle, TCS, Accenture. Kubernetes, Terraform, OCI, Azure, Microservices, REST APIs, CI/CD. Open to new roles.">
+<meta property="og:type" content="website">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0d0f14;--surface:#161920;--surface2:#1e2230;--surface3:#252a3a;
+  --border:#2a2f42;--accent:#4f8ef7;--accent2:#38c99e;--accent3:#f7934f;
+  --text:#e8eaf0;--muted:#7a8099;--tag-bg:#1a2040;--tag-text:#7eb3ff;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(13,15,20,0.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 5%;display:flex;justify-content:space-between;align-items:center;height:64px;
+}
+.nav-brand{font-size:1.1rem;font-weight:700;color:var(--accent);letter-spacing:0.5px;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.9rem;transition:color 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--accent);transition:width 0.2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{background:var(--accent);color:#fff!important;padding:7px 16px;border-radius:7px;font-weight:500;}
+.nav-cta::after{display:none!important;}
+.nav-cta:hover{opacity:0.85;}
+
+/* OPEN TO WORK BANNER */
+.otw-banner{
+  background:linear-gradient(90deg,#0f3460,#1a4a6b,#0f3460);
+  border-bottom:1px solid #1e5a8a;
+  text-align:center;padding:10px;font-size:0.85rem;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.otw-dot{width:8px;height:8px;border-radius:50%;background:#38c99e;display:inline-block;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+/* HERO */
+.hero{
+  min-height:92vh;display:flex;flex-direction:column;justify-content:center;
+  padding:0 5%;position:relative;overflow:hidden;
+}
+.hero-bg-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;opacity:0.15;pointer-events:none;
+}
+.hero-inner{max-width:1100px;margin:0 auto;width:100%;position:relative;z-index:1;}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--tag-bg);color:var(--accent);
+  font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;
+  padding:6px 16px;border-radius:20px;border:1px solid #2a3a6a;margin-bottom:1.5rem;
+}
+.hero h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:700;line-height:1.15;margin-bottom:0.75rem;}
+.hero h1 span{color:var(--accent);}
+.typing-wrap{font-size:1.3rem;color:var(--accent2);font-weight:500;margin-bottom:1rem;min-height:2rem;}
+.cursor{display:inline-block;width:2px;height:1.2em;background:var(--accent2);margin-left:2px;vertical-align:middle;animation:blink 0.8s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+.hero .subtitle{font-size:1.05rem;color:var(--muted);max-width:600px;margin-bottom:2rem;line-height:1.7;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;}
+.btn-primary{background:var(--accent);color:#fff;padding:13px 30px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.95rem;transition:opacity 0.2s,transform 0.1s;}
+.btn-primary:hover{opacity:0.85;transform:translateY(-1px);}
+.btn-outline{border:1px solid var(--border);color:var(--text);padding:13px 30px;border-radius:8px;text-decoration:none;font-weight:500;font-size:0.95rem;transition:all 0.2s;}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);}
+.stats-row{display:flex;gap:3rem;flex-wrap:wrap;padding-top:2rem;border-top:1px solid var(--border);}
+.stat-num{font-size:2.2rem;font-weight:700;color:var(--accent2);}
+.stat-label{font-size:0.82rem;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:0.5px;}
+
+/* SECTIONS */
+section{padding:90px 5%;max-width:1100px;margin:0 auto;}
+h2.section-title{font-size:1.9rem;font-weight:700;margin-bottom:0.5rem;}
+.section-line{width:48px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:2.5rem;}
+.section-subtitle{color:var(--muted);margin-bottom:2.5rem;font-size:1rem;margin-top:-1.5rem;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start;}
+.about-avatar{
+  width:180px;height:180px;border-radius:50%;
+  background:var(--surface2);border:3px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;font-weight:700;color:var(--accent);
+  margin:0 auto;
+}
+.about-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;}
+.about-card p{color:var(--muted);line-height:1.8;margin-bottom:1rem;}
+.about-card p:last-child{margin-bottom:0;}
+.about-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5rem;}
+.about-badge{
+  display:flex;align-items:center;gap:6px;
+  background:var(--tag-bg);border:1px solid #2a3a6a;
+  color:var(--tag-text);padding:6px 12px;border-radius:8px;font-size:0.82rem;
+}
+
+/* LINKEDIN DESCRIPTION */
+.linkedin-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;
+  border-left:4px solid #0a66c2;
+}
+.linkedin-card h3{color:#fff;font-size:1rem;margin-bottom:0.5rem;display:flex;align-items:center;gap:8px;}
+.linkedin-label{font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:0.5rem;}
+.linkedin-field{
+  background:var(--surface2);border:1px solid var(--border);border-radius:8px;
+  padding:0.9rem 1rem;margin-bottom:1rem;font-size:0.9rem;color:var(--text);line-height:1.6;
+  position:relative;
+}
+.copy-btn{
+  position:absolute;top:8px;right:8px;
+  background:var(--tag-bg);border:1px solid var(--border);color:var(--muted);
+  padding:3px 10px;border-radius:5px;font-size:0.75rem;cursor:pointer;transition:all 0.2s;
+}
+.copy-btn:hover{color:var(--accent);border-color:var(--accent);}
+.hashtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:0.5rem;}
+.hashtag{background:#0a2240;color:#4a9eff;padding:4px 10px;border-radius:5px;font-size:0.8rem;border:1px solid #1a4a80;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+.skill-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.skill-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+.skill-icon{font-size:1.6rem;margin-bottom:0.75rem;}
+.skill-card h3{font-size:1rem;font-weight:600;margin-bottom:0.75rem;}
+.tags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{background:var(--tag-bg);color:var(--tag-text);font-size:0.78rem;padding:4px 10px;border-radius:6px;border:1px solid #2a3a6a;}
+
+/* TOOLS VISUAL */
+.tools-section{background:var(--surface);border-radius:20px;padding:2.5rem;border:1px solid var(--border);}
+.tools-category{margin-bottom:2rem;}
+.tools-category:last-child{margin-bottom:0;}
+.tools-cat-label{font-size:0.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:1rem;}
+.tools-row{display:flex;flex-wrap:wrap;gap:10px;}
+.tool-pill{
+  display:flex;align-items:center;gap:8px;
+  background:var(--surface2);border:1px solid var(--border);
+  padding:8px 16px;border-radius:30px;font-size:0.85rem;
+  transition:all 0.2s;cursor:default;
+}
+.tool-pill:hover{border-color:var(--accent);color:var(--accent);}
+.tool-dot{width:8px;height:8px;border-radius:50%;}
+
+/* EXPERIENCE */
+.timeline{position:relative;}
+.timeline::before{content:'';position:absolute;left:16px;top:8px;bottom:8px;width:1px;background:var(--border);}
+.job{position:relative;padding-left:52px;margin-bottom:2.5rem;}
+.job-dot{position:absolute;left:8px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--accent);}
+.job-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0.5rem;margin-bottom:0.75rem;}
+.job-title{font-size:1.05rem;font-weight:600;}
+.job-company{color:var(--accent);font-weight:500;}
+.job-date{color:var(--muted);font-size:0.85rem;}
+.job-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:0.75rem;}
+.job-tag{background:var(--tag-bg);color:var(--tag-text);font-size:0.72rem;padding:2px 8px;border-radius:4px;border:1px solid #2a3a6a;}
+.job ul{padding-left:1.2rem;color:var(--muted);font-size:0.92rem;}
+.job ul li{margin-bottom:5px;}
+.job ul li strong{color:var(--text);font-weight:500;}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;}
+.cert-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;
+  display:flex;align-items:flex-start;gap:12px;transition:border-color 0.2s;
+}
+.cert-card:hover{border-color:var(--accent2);}
+.cert-icon{width:38px;height:38px;border-radius:8px;background:var(--tag-bg);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.cert-name{font-size:0.88rem;font-weight:500;line-height:1.4;}
+.cert-issuer{font-size:0.78rem;color:var(--muted);margin-top:3px;}
+
+/* GITHUB STEPS */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.step-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;
+  position:relative;
+}
+.step-num{
+  width:32px;height:32px;border-radius:50%;background:var(--accent);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;font-weight:700;margin-bottom:0.75rem;
+}
+.step-card h4{font-size:0.9rem;font-weight:600;margin-bottom:0.4rem;}
+.step-card p{font-size:0.82rem;color:var(--muted);line-height:1.5;}
+
+/* CONTACT */
+.contact-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:3rem;text-align:center;
+}
+.contact-card p{color:var(--muted);margin-bottom:2rem;max-width:520px;margin-left:auto;margin-right:auto;}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+.contact-link{
+  display:flex;align-items:center;gap:8px;
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text);padding:12px 22px;border-radius:9px;
+  text-decoration:none;font-size:0.9rem;transition:all 0.2s;
+}
+.contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);}
+
+/* BACK TO TOP */
+.back-top{
+  position:fixed;bottom:30px;right:30px;z-index:99;
+  background:var(--accent);color:#fff;width:44px;height:44px;
+  border-radius:50%;border:none;cursor:pointer;font-size:1.2rem;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity 0.3s;
+}
+.back-top.visible{opacity:1;}
+
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:0.85rem;border-top:1px solid var(--border);}
+footer span{color:var(--accent);}
+
+@media(max-width:768px){
+  .about-grid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .stats-row{gap:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- OPEN TO WORK BANNER -->
+<div class="otw-banner">
+  <span class="otw-dot"></span>
+  <span style="color:#a8d8f0;">🎯 Open to Work — Actively seeking Cloud Engineering & Backend Infrastructure roles</span>
+  <a href="#contact" style="color:#38c99e;text-decoration:none;font-weight:600;">Contact me →</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Smita Darshale</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#linkedin">LinkedIn</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">
+      <span style="width:8px;height:8px;border-radius:50%;background:var(--accent2);display:inline-block;"></span>
+      Available for new opportunities
+    </div>
+    <h1>Hi, I'm <span>Smita Darshale</span></h1>
+    <div class="typing-wrap">
+      <span id="typed"></span><span class="cursor"></span>
+    </div>
+    <p class="subtitle">
+      8+ years building scalable cloud-native systems, microservices, and APIs on Kubernetes &amp; Oracle Cloud Infrastructure.
+      Based in Olathe, Kansas. Previously at Oracle, TCS, and Accenture.
+    </p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn-primary">View My Experience</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+      <a href="https://linkedin.com/in/darshalesmita" target="_blank" class="btn-outline">LinkedIn ↗</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Companies</div></div>
+      <div class="stat"><div class="stat-num">M.S.</div><div class="stat-label">Computer Science</div></div>
+      <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Certifications</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Cloud Platforms</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="section-line"></div>
+  <div class="about-grid">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:1rem;">
+      <div class="about-avatar">SD</div>
+      <div style="text-align:center;">
+        <div style="font-weight:600;font-size:1rem;">Smita Darshale</div>
+        <div style="color:var(--accent);font-size:0.88rem;">Cloud Software Engineer</div>
+        <div style="color:var(--muted);font-size:0.82rem;margin-top:4px;">📍 Olathe, Kansas, USA</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+        <a href="mailto:smita.darshale@gmail.com" style="color:var(--accent);font-size:0.82rem;text-decoration:none;">✉ Email</a>
+        <a href="https://linkedin.com/in/darshalesmita" target="_blank" style="color:var(--accent);font-size:0.82rem;text-decoration:none;">🔗 LinkedIn</a>
+        <a href="tel:9132446313" style="color:var(--accent);font-size:0.82rem;text-decoration:none;">📞 Call</a>
+      </div>
+    </div>
+    <div class="about-card">
+      <p>I'm a Cloud Software Engineer with over 8 years of professional experience designing, building, and maintaining distributed, cloud-native systems. My career spans roles at Oracle, Tata Consultancy Services, Nuvento, and Accenture — giving me a broad foundation across enterprise software engineering, cloud infrastructure, and production reliability.</p>
+      <p>At Oracle, I led work on scalable microservices and public REST APIs deployed on Oracle Cloud Infrastructure (OCI), automated infrastructure provisioning with Terraform, and drove security compliance through CVE remediation programs using Twistlock. I'm deeply familiar with the full software lifecycle — from design and development through CI/CD, deployment, observability, incident response, and root cause analysis.</p>
+      <p>I thrive in collaborative, cross-functional environments and am passionate about cloud-native architecture, Kubernetes, and building systems that are both resilient and secure. I hold an M.S. in Computer Science from the University of Central Missouri and am actively seeking new opportunities in cloud engineering and backend infrastructure.</p>
+      <div class="about-badges">
+        <span class="about-badge">☁️ Cloud Native</span>
+        <span class="about-badge">🔒 Security-First</span>
+        <span class="about-badge">📊 Observability</span>
+        <span class="about-badge">🚀 CI/CD</span>
+        <span class="about-badge">🤝 Cross-Functional</span>
+        <span class="about-badge">🔍 Root Cause Analysis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title">Skills & Expertise</h2>
+  <div class="section-line"></div>
+  <p class="section-subtitle">Core technical competencies built across 8+ years of enterprise software engineering.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">☁️</div>
+      <h3>Cloud Infrastructure</h3>
+      <div class="tags">
+        <span class="tag">Oracle Cloud (OCI)</span><span class="tag">Microsoft Azure</span>
+        <span class="tag">Terraform</span><span class="tag">IaC Automation</span>
+        <span class="tag">Cloud Provisioning</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🐳</div>
+      <h3>Containers & Orchestration</h3>
+      <div class="tags">
+        <span class="tag">Kubernetes</span><span class="tag">Docker</span>
+        <span class="tag">Spinnaker</span><span class="tag">OCIBuild</span><span class="tag">CI/CD</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <h3>Backend Development</h3>
+      <div class="tags">
+        <span class="tag">Java / Spring</span><span class="tag">Ruby on Rails</span>
+        <span class="tag">Python</span><span class="tag">REST APIs</span><span class="tag">Microservices</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <h3>Observability & Monitoring</h3>
+      <div class="tags">
+        <span class="tag">Grafana</span><span class="tag">Splunk</span>
+        <span class="tag">Dynatrace</span><span class="tag">Sumo Logic</span><span class="tag">Hadoop</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔒</div>
+      <h3>Security & Reliability</h3>
+      <div class="tags">
+        <span class="tag">CVE Remediation</span><span class="tag">Twistlock</span>
+        <span class="tag">Incident Response</span><span class="tag">Root Cause Analysis</span>
+        <span class="tag">SLA Management</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <h3>Data & Workflow</h3>
+      <div class="tags">
+        <span class="tag">Hadoop Workflows</span><span class="tag">Log Analysis</span>
+        <span class="tag">Data Masking</span><span class="tag">Batch Processing</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🧪</div>
+      <h3>Testing & Quality</h3>
+      <div class="tags">
+        <span class="tag">API Testing (Postman)</span><span class="tag">SOAP UI</span>
+        <span class="tag">Integration Testing</span><span class="tag">Regression Testing</span><span class="tag">UAT</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <h3>Collaboration & Process</h3>
+      <div class="tags">
+        <span class="tag">Cross-functional Teams</span><span class="tag">SRE Partnership</span>
+        <span class="tag">Agile / Scrum</span><span class="tag">Production Support</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS VISUAL -->
+<section id="tools">
+  <h2 class="section-title">Tools & Technologies</h2>
+  <div class="section-line"></div>
+  <p class="section-subtitle">The full stack of tools I work with day-to-day across cloud, backend, and DevOps.</p>
+  <div class="tools-section">
+    <div class="tools-category">
+      <div class="tools-cat-label">☁️ Cloud Platforms</div>
+      <div class="tools-row">
+        <div class="tool-pill"><span class="tool-dot" style="background:#f80000;"></span>Oracle Cloud (OCI)</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#0078d4;"></span>Microsoft Azure</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#ff9900;"></span>AWS (familiarity)</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#4285f4;"></span>GCP (familiarity)</div>
+      </div>
+    </div>
+    <div class="tools-category">
+      <div class="tools-cat-label">🐳 DevOps & Containers</div>
+      <div class="tools-row">
+        <div class="tool-pill"><span class="tool-dot" style="background:#326ce5;"></span>Kubernetes</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#2496ed;"></span>Docker</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#7b42bc;"></span>Terraform</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#e91e63;"></span>Spinnaker</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#f7931e;"></span>OCIBuild</div>
+      </div>
+    </div>
+    <div class="tools-category">
+      <div class="tools-cat-label">💻 Languages & Frameworks</div>
+      <div class="tools-row">
+        <div class="tool-pill"><span class="tool-dot" style="background:#e76f00;"></span>Java / Spring</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#cc0000;"></span>Ruby on Rails</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#3776ab;"></span>Python</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#4f8ef7;"></span>JavaScript</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#00add8;"></span>Golang (learning)</div>
+      </div>
+    </div>
+    <div class="tools-category">
+      <div class="tools-cat-label">📊 Observability</div>
+      <div class="tools-row">
+        <div class="tool-pill"><span class="tool-dot" style="background:#f46800;"></span>Grafana</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#65a637;"></span>Splunk</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#009bde;"></span>Dynatrace</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#00b4c8;"></span>Sumo Logic</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#ffd54f;"></span>Hadoop</div>
+      </div>
+    </div>
+    <div class="tools-category">
+      <div class="tools-cat-label">🔒 Security</div>
+      <div class="tools-row">
+        <div class="tool-pill"><span class="tool-dot" style="background:#e63946;"></span>Twistlock</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#f77f00;"></span>CVE Management</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#38c99e;"></span>Security Scanning</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#9d4edd;"></span>Dependency Analysis</div>
+      </div>
+    </div>
+    <div class="tools-category">
+      <div class="tools-cat-label">🧪 Testing</div>
+      <div class="tools-row">
+        <div class="tool-pill"><span class="tool-dot" style="background:#ff6c37;"></span>Postman</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#38c99e;"></span>SOAP UI</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#4f8ef7;"></span>JUnit</div>
+        <div class="tool-pill"><span class="tool-dot" style="background:#e9c46a;"></span>Integration Testing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <h2 class="section-title">Experience</h2>
+  <div class="section-line"></div>
+  <div class="timeline">
+
+    <div class="job">
+      <div class="job-dot"></div>
+      <div class="job-header">
+        <div>
+          <div class="job-title">Software Engineer</div>
+          <div class="job-company">Oracle</div>
+        </div>
+        <div class="job-date">Oct 2022 – Mar 2026 · Kansas, US</div>
+      </div>
+      <div class="job-tags">
+        <span class="job-tag">OCI</span><span class="job-tag">Terraform</span><span class="job-tag">Kubernetes</span>
+        <span class="job-tag">Ruby on Rails</span><span class="job-tag">Grafana</span><span class="job-tag">Splunk</span><span class="job-tag">Twistlock</span>
+      </div>
+      <ul>
+        <li>Designed and maintained <strong>scalable microservices & REST APIs</strong> on Oracle Cloud Infrastructure (OCI), supporting Infrastructure as Code automation workflows</li>
+        <li>Automated cloud infrastructure provisioning with <strong>Terraform</strong>, reducing manual effort and enforcing consistent, repeatable deployments</li>
+        <li>Optimized CI/CD pipelines using <strong>Spinnaker & OCIBuild</strong>, accelerating release cycles for distributed cloud services</li>
+        <li>Implemented observability with <strong>Grafana & Splunk</strong>, enabling proactive incident detection and reducing mean time to resolution (MTTR)</li>
+        <li>Led enterprise-wide <strong>CVE remediation</strong> efforts using Twistlock for security scans and compliance</li>
+        <li>Engineered <strong>Hadoop-based data workflows</strong> with proactive log monitoring, minimizing job failures in high-availability systems</li>
+        <li>Provided production support, performed root cause analysis, and implemented preventive measures to drive reliability improvements</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-dot"></div>
+      <div class="job-header">
+        <div>
+          <div class="job-title">Software Engineer</div>
+          <div class="job-company">Tata Consultancy Services</div>
+        </div>
+        <div class="job-date">Aug 2019 – Jan 2021 · Washington D.C. Metro</div>
+      </div>
+      <div class="job-tags">
+        <span class="job-tag">Java / Spring</span><span class="job-tag">Dynatrace</span><span class="job-tag">Sumo Logic</span><span class="job-tag">SRE</span>
+      </div>
+      <ul>
+        <li>Conducted <strong>root cause analysis</strong> on high-priority production incidents for enterprise Java/Spring applications with strict SLA requirements</li>
+        <li>Monitored distributed application performance using <strong>Dynatrace & Sumo Logic</strong>, proactively identifying and resolving bottlenecks</li>
+        <li>Collaborated with cross-functional SRE & product teams to improve system reliability and reduce MTTR</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-dot"></div>
+      <div class="job-header">
+        <div>
+          <div class="job-title">Software Engineer Intern</div>
+          <div class="job-company">Nuvento</div>
+        </div>
+        <div class="job-date">Feb – Jul 2019 · Kansas City, MO</div>
+      </div>
+      <div class="job-tags">
+        <span class="job-tag">Python</span><span class="job-tag">Java</span><span class="job-tag">JavaScript</span><span class="job-tag">Postman</span>
+      </div>
+      <ul>
+        <li>Built <strong>Python-based data masking tool</strong> with Tkinter UI for secure handling of sensitive data</li>
+        <li>Developed Java batch jobs for server monitoring and automation, improving operational efficiency</li>
+        <li>Validated and tested APIs using Postman, identifying and resolving functional issues</li>
+        <li>Developed authentication widgets using <strong>JavaScript & CSS</strong> to improve client integration</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-dot" style="background:var(--muted);box-shadow:0 0 0 1px var(--muted);"></div>
+      <div class="job-header">
+        <div>
+          <div class="job-title">Application Development Analyst</div>
+          <div class="job-company">Accenture</div>
+        </div>
+        <div class="job-date">Mar 2013 – Nov 2016</div>
+      </div>
+      <div class="job-tags">
+        <span class="job-tag">SOAP UI</span><span class="job-tag">Postman</span><span class="job-tag">UAT</span><span class="job-tag">Testing</span>
+      </div>
+      <ul>
+        <li>Executed functional, integration, and regression testing for enterprise applications ensuring high-quality delivery</li>
+        <li>Validated APIs using SOAP UI and Postman, ensuring reliability and performance</li>
+        <li>Managed end-to-end defect lifecycle and coordinated UAT with global stakeholders</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS & EDUCATION -->
+<section id="certifications">
+  <h2 class="section-title">Certifications & Education</h2>
+  <div class="section-line"></div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div>
+        <div class="cert-name">M.S. Computer Science</div>
+        <div class="cert-issuer">University of Central Missouri · 2017–2018</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div>
+        <div class="cert-name">B.E. Computer Science</div>
+        <div class="cert-issuer">Savitribai Phule Pune University · 2008–2012</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">☁️</div>
+      <div>
+        <div class="cert-name">Microsoft Certified: Azure Fundamentals</div>
+        <div class="cert-issuer">Microsoft</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">💻</div>
+      <div>
+        <div class="cert-name">Full Stack Developer</div>
+        <div class="cert-issuer">Front End + Back End Associate</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">☕</div>
+      <div>
+        <div class="cert-name">Java Web Components</div>
+        <div class="cert-issuer">NIIT</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">⌨️</div>
+      <div>
+        <div class="cert-name">C++ Certificate</div>
+        <div class="cert-issuer">NIIT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LINKEDIN SECTION -->
+<section id="linkedin">
+  <h2 class="section-title">LinkedIn Profile Content</h2>
+  <div class="section-line"></div>
+  <p class="section-subtitle">Ready-to-use content for your LinkedIn Featured section. Click any field to copy.</p>
+
+  <div class="linkedin-card">
+    <h3>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#0a66c2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn Featured Section
+    </h3>
+
+    <div class="linkedin-label">Title (copy this)</div>
+    <div class="linkedin-field" id="li-title">
+      Smita Darshale | Cloud Software Engineer | Oracle • TCS • Accenture
+      <button class="copy-btn" onclick="copyField('li-title', this)">Copy</button>
+    </div>
+
+    <div class="linkedin-label">Description (copy this)</div>
+    <div class="linkedin-field" id="li-desc">
+      Cloud Software Engineer with 8+ years of experience at Oracle, TCS, and Accenture. Specialized in Kubernetes, Terraform, OCI, Azure, microservices, REST APIs, CI/CD, Grafana, Splunk, and security (CVE/Twistlock). M.S. Computer Science. Based in Olathe, Kansas. Open to cloud-native and backend engineering roles.
+      <button class="copy-btn" onclick="copyField('li-desc', this)">Copy</button>
+    </div>
+
+    <div class="linkedin-label">Hashtags for the post</div>
+    <div class="linkedin-field" id="li-hash">
+      #CloudEngineering #Kubernetes #Terraform #OracleCloud #Azure #Microservices #DevOps #SoftwareEngineer #OpenToWork #BackendDevelopment
+      <button class="copy-btn" onclick="copyField('li-hash', this)">Copy</button>
+    </div>
+
+    <div class="linkedin-label" style="margin-top:1.5rem;">LinkedIn About Section</div>
+    <div class="linkedin-field" id="li-about">
+Cloud Software Engineer | 8+ Years | Oracle · TCS · Accenture
+
+I build scalable, cloud-native systems that power enterprise infrastructure at scale.
+
+🔧 What I do:
+• Design and deploy microservices & REST APIs on Kubernetes and OCI
+• Automate cloud infrastructure with Terraform (IaC)
+• Drive CI/CD pipelines using Spinnaker & OCIBuild
+• Implement observability solutions (Grafana, Splunk, Dynatrace)
+• Lead CVE remediation & security compliance programs
+• Incident response, root cause analysis & production reliability
+
+🛠 Tech stack: Java · Ruby on Rails · Python · Docker · Kubernetes · Terraform · OCI · Azure · Grafana · Splunk · Twistlock · Hadoop
+
+🎓 M.S. Computer Science — University of Central Missouri
+📍 Olathe, Kansas · Open to remote & hybrid opportunities
+
+📬 smita.darshale@gmail.com
+      <button class="copy-btn" onclick="copyField('li-about', this)">Copy</button>
+    </div>
+  </div>
+</section>
+
+<!-- GITHUB PAGES GUIDE -->
+<section id="deploy">
+  <h2 class="section-title">Deploy to GitHub Pages (Free)</h2>
+  <div class="section-line"></div>
+  <p class="section-subtitle">Get your portfolio live in under 5 minutes — completely free, forever.</p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h4>Create Account</h4>
+      <p>Sign up at <strong style="color:var(--accent);">github.com</strong> with your email and choose a username like <em>smita-darshale</em></p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h4>New Repository</h4>
+      <p>Click <strong style="color:var(--accent);">+</strong> → New repository. Name it exactly: <code style="color:var(--accent2);">smita-darshale.github.io</code> · Set to Public</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h4>Upload File</h4>
+      <p>Click <strong style="color:var(--accent);">Add file → Upload</strong>. Upload this file and rename it <code style="color:var(--accent2);">index.html</code> before saving</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <h4>Enable Pages</h4>
+      <p>Go to <strong style="color:var(--accent);">Settings → Pages</strong>. Set Source to <em>main</em> branch and click Save</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">5</div>
+      <h4>Go Live!</h4>
+      <p>Wait 1–2 minutes. Your site is live at <code style="color:var(--accent2);">smita-darshale.github.io</code> 🎉</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">6</div>
+      <h4>Add to LinkedIn</h4>
+      <p>Profile → <strong style="color:var(--accent);">Featured → Add link</strong>. Paste your GitHub Pages URL and upload the thumbnail image</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-card">
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="section-line" style="margin:0.5rem auto 1.5rem;"></div>
+    <p>Open to new opportunities in cloud engineering, backend systems, and Kubernetes-native infrastructure. Based in Olathe, Kansas — open to remote & hybrid roles nationwide.</p>
+    <div class="contact-links">
+      <a href="mailto:smita.darshale@gmail.com" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        smita.darshale@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/darshalesmita" target="_blank" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn Profile
+      </a>
+      <a href="tel:9132446313" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 10.5 19.79 19.79 0 0 1 1.61 2a2 2 0 0 1 1.99-2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.09a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        913-244-6313
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Smita Darshale</span> · Cloud Software Engineer · Olathe, Kansas</p>
+  <p style="margin-top:0.5rem;font-size:0.78rem;">Built with ❤️ · <a href="https://linkedin.com/in/darshalesmita" target="_blank" style="color:var(--accent);text-decoration:none;">LinkedIn</a> · <a href="mailto:smita.darshale@gmail.com" style="color:var(--accent);text-decoration:none;">Email</a></p>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const phrases = [
+  'Cloud Software Engineer',
+  'Kubernetes & OCI Specialist',
+  'Terraform Infrastructure Expert',
+  'Microservices Architect',
+  'CI/CD & DevOps Engineer',
+  'Open to New Opportunities'
+];
+let pi = 0, ci = 0, deleting = false;
+const el = document.getElementById('typed');
+function type() {
+  const phrase = phrases[pi];
+  if (!deleting) {
+    el.textContent = phrase.slice(0, ++ci);
+    if (ci === phrase.length) { deleting = true; setTimeout(type, 2000); return; }
+  } else {
+    el.textContent = phrase.slice(0, --ci);
+    if (ci === 0) { deleting = false; pi = (pi+1) % phrases.length; }
+  }
+  setTimeout(type, deleting ? 40 : 80);
+}
+type();
+
+const bt = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  bt.classList.toggle('visible', window.scrollY > 400);
+});
+
+function copyField(id, btn) {
+  const el = document.getElementById(id);
+  const text = el.childNodes[0].textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.style.color = 'var(--accent2)';
+    setTimeout(() => { btn.textContent = 'Copy'; btn.style.color = ''; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
