@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smita Darshale | Cloud Software Engineer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0d0f14;
+    --surface: #161920;
+    --surface2: #1e2230;
+    --border: #2a2f42;
+    --accent: #4f8ef7;
+    --accent2: #38c99e;
+    --text: #e8eaf0;
+    --muted: #7a8099;
+    --tag-bg: #1a2040;
+    --tag-text: #7eb3ff;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; line-height: 1.6; }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,15,20,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    height: 60px;
+  }
+  .nav-brand { font-size: 1.1rem; font-weight: 600; color: var(--accent); letter-spacing: 0.5px; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  section { padding: 80px 5%; max-width: 1100px; margin: 0 auto; }
+
+  .hero {
+    min-height: 90vh; display: flex; flex-direction: column; justify-content: center;
+    max-width: 100%; padding: 0 5%;
+  }
+  .hero-tag {
+    display: inline-block; background: var(--tag-bg); color: var(--accent);
+    font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 20px; border: 1px solid #2a3a6a;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; line-height: 1.15; margin-bottom: 1rem; }
+  .hero h1 span { color: var(--accent); }
+  .hero .subtitle { font-size: 1.2rem; color: var(--muted); max-width: 600px; margin-bottom: 2rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #fff; padding: 12px 28px;
+    border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-outline {
+    border: 1px solid var(--border); color: var(--text); padding: 12px 28px;
+    border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: border-color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .stats-row { display: flex; gap: 3rem; margin-top: 3rem; flex-wrap: wrap; }
+  .stat { }
+  .stat-num { font-size: 2rem; font-weight: 700; color: var(--accent2); }
+  .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+  h2.section-title {
+    font-size: 1.8rem; font-weight: 600; margin-bottom: 0.5rem;
+  }
+  .section-line { width: 48px; height: 3px; background: var(--accent); border-radius: 2px; margin-bottom: 2.5rem; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .skill-card:hover { border-color: var(--accent); }
+  .skill-card-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .skill-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    background: var(--tag-bg); color: var(--tag-text);
+    font-size: 0.78rem; padding: 4px 10px; border-radius: 6px;
+    border: 1px solid #2a3a6a;
+  }
+
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 16px; top: 8px; bottom: 8px;
+    width: 1px; background: var(--border);
+  }
+  .job {
+    position: relative; padding-left: 52px; margin-bottom: 2.5rem;
+  }
+  .job-dot {
+    position: absolute; left: 8px; top: 6px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--accent); border: 3px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .job-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .job-title { font-size: 1.05rem; font-weight: 600; }
+  .job-company { color: var(--accent); font-weight: 500; }
+  .job-date { color: var(--muted); font-size: 0.85rem; }
+  .job ul { padding-left: 1.2rem; color: var(--muted); font-size: 0.92rem; }
+  .job ul li { margin-bottom: 5px; }
+  .job ul li strong { color: var(--text); font-weight: 500; }
+
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .cert-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.25rem;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .cert-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--tag-bg); display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .cert-name { font-size: 0.88rem; font-weight: 500; line-height: 1.4; }
+  .cert-issuer { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+
+  .contact-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2.5rem; text-align: center;
+  }
+  .contact-card p { color: var(--muted); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text); padding: 10px 20px; border-radius: 8px;
+    text-decoration: none; font-size: 0.9rem; transition: border-color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Smita Darshale</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div style="max-width:1100px; margin:0 auto; width:100%;">
+    <div class="hero-tag">Cloud Software Engineer</div>
+    <h1>Hi, I'm <span>Smita Darshale</span></h1>
+    <p class="subtitle">8+ years building scalable cloud-native systems, microservices, and APIs on Kubernetes & OCI. Based in Olathe, Kansas.</p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Companies</div></div>
+      <div class="stat"><div class="stat-num">M.S.</div><div class="stat-label">Computer Science</div></div>
+      <div class="stat"><div class="stat-num">OCI</div><div class="stat-label">Cloud Certified</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title">Skills & Expertise</h2>
+  <div class="section-line"></div>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-card-icon">☁️</div>
+      <h3>Cloud Infrastructure</h3>
+      <div class="tags">
+        <span class="tag">Oracle Cloud (OCI)</span>
+        <span class="tag">Microsoft Azure</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">IaC Automation</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🐳</div>
+      <h3>Containers & Orchestration</h3>
+      <div class="tags">
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Spinnaker</span>
+        <span class="tag">OCIBuild</span>
+        <span class="tag">CI/CD</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">⚙️</div>
+      <h3>Backend Development</h3>
+      <div class="tags">
+        <span class="tag">Java / Spring</span>
+        <span class="tag">Ruby on Rails</span>
+        <span class="tag">Python</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">Microservices</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">📊</div>
+      <h3>Observability & Monitoring</h3>
+      <div class="tags">
+        <span class="tag">Grafana</span>
+        <span class="tag">Splunk</span>
+        <span class="tag">Dynatrace</span>
+        <span class="tag">Sumo Logic</span>
+        <span class="tag">Hadoop</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🔒</div>
+      <h3>Security & Reliability</h3>
+      <div class="tags">
+        <span class="tag">CVE Remediation</span>
+        <span class="tag">Twistlock</span>
+        <span class="tag">Incident Response</span>
+        <span class="tag">Root Cause Analysis</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🤝</div>
+      <h3>Collaboration & Process</h3>
+      <div class="tags">
+        <span class="tag">Cross-functional Teams</span>
+        <span class="tag">SRE Partnership</span>
+        <span class="tag">Agile</span>
+        <span class="tag">Production Support</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <h2 class="section-title">Experience</h2>
+  <div class="section-line"></div>
+  <div class="timeline">
+
+    <div class="job">
+      <div class="job-dot"></div>
+      <div class="job-header">
+        <div>
+          <div class="job-title">Software Engineer</div>
+          <div class="job-company">Oracle</div>
+        </div>
+        <div class="job-date">Oct 2022 – Mar 2026 · Kansas, US</div>
+      </div>
+      <ul>
+        <li>Designed and maintained <strong>scalable microservices & REST APIs</strong> on Oracle Cloud Infrastructure (OCI)</li>
+        <li>Automated infrastructure provisioning with <strong>Terraform</strong>, reducing manual effort and configuration errors</li>
+        <li>Optimized CI/CD pipelines using <strong>Spinnaker & OCIBuild</strong> to accelerate release cycles</li>
+        <li>Implemented observability with <strong>Grafana & Splunk</strong>, reducing MTTR in production</li>
+        <li>Led <strong>CVE remediation</strong> efforts using Twistlock for enterprise security compliance</li>
+        <li>Provided production support & performed root cause analysis on critical incidents</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-dot"></div>
+      <div class="job-header">
+        <div>
+          <div class="job-title">Software Engineer</div>
+          <div class="job-company">Tata Consultancy Services</div>
+        </div>
+        <div class="job-date">Aug 2019 – Jan 2021 · Washington D.C. Metro</div>
+      </div>
+      <ul>
+        <li>Root cause analysis on high-priority production incidents for enterprise <strong>Java/Spring</strong> applications</li>
+        <li>Monitored performance with <strong>Dynatrace & Sumo Logic</strong>, proactively reducing downtime</li>
+        <li>Collaborated with cross-functional SRE & product teams to improve system reliability</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-dot"></div>
+      <div class="job-header">
+        <div>
+          <div class="job-title">Software Engineer Intern</div>
+          <div class="job-company">Nuvento</div>
+        </div>
+        <div class="job-date">Feb – Jul 2019 · Kansas City, MO</div>
+      </div>
+      <ul>
+        <li>Built <strong>Python-based data masking tool</strong> and Java batch jobs for server monitoring</li>
+        <li>Validated and tested APIs using Postman across integration points</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-dot" style="background: var(--muted);"></div>
+      <div class="job-header">
+        <div>
+          <div class="job-title">Application Development Analyst</div>
+          <div class="job-company">Accenture</div>
+        </div>
+        <div class="job-date">Mar 2013 – Nov 2016</div>
+      </div>
+      <ul>
+        <li>Executed functional, integration, and regression testing for enterprise applications</li>
+        <li>Managed end-to-end defect lifecycle and coordinated global UAT</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <h2 class="section-title">Certifications & Education</h2>
+  <div class="section-line"></div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div>
+        <div class="cert-name">M.S. Computer Science</div>
+        <div class="cert-issuer">University of Central Missouri · 2017–2018</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div>
+        <div class="cert-name">B.E. Computer Science</div>
+        <div class="cert-issuer">Savitribai Phule Pune University · 2008–2012</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">☁️</div>
+      <div>
+        <div class="cert-name">Microsoft Certified: Azure Fundamentals</div>
+        <div class="cert-issuer">Microsoft</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">💻</div>
+      <div>
+        <div class="cert-name">Full Stack Developer</div>
+        <div class="cert-issuer">Front End + Back End Associate</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">☕</div>
+      <div>
+        <div class="cert-name">Java Web Components</div>
+        <div class="cert-issuer">NIIT</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">⌨️</div>
+      <div>
+        <div class="cert-name">C++ Certificate</div>
+        <div class="cert-issuer">NIIT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-card">
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="section-line" style="margin: 0.5rem auto 1.5rem;"></div>
+    <p>Open to new opportunities in cloud engineering, backend systems, and Kubernetes-native infrastructure. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a href="mailto:smita.darshale@gmail.com" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        smita.darshale@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/darshalesmita" target="_blank" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin.com/in/darshalesmita
+      </a>
+      <a href="tel:9132446313" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 10.5 19.79 19.79 0 0 1 1.61 2a2 2 0 0 1 1.99-2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.09a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        913-244-6313
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Smita Darshale · Cloud Software Engineer · Olathe, Kansas</p>
+</footer>
+
+</body>
+</html>
